@@ -1,5 +1,8 @@
 // UMBRAPIN • package the static vault and its captured frames.
-import { cpSync, existsSync, mkdirSync, writeFileSync, readdirSync, lstatSync, openSync, readSync, closeSync } from 'node:fs'
+import {
+  cpSync, existsSync, mkdirSync, writeFileSync, readdirSync,
+  lstatSync, openSync, readSync, closeSync
+} from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDossier, DossierError, INDEX_HTML_MAX_BYTES } from './vendor/makefun-game.ts'
@@ -60,7 +63,8 @@ function audit() {
   limit('game entries', count, caps.game_max_files)
   limit('game bytes', bytes, caps.game_max_bytes)
   const dir = join(destination, 'screenshots')
-  const frames = readdirSync(dir, { withFileTypes: true }).filter(e => e.isFile() && !e.name.startsWith('.'))
+  const frames = readdirSync(dir, { withFileTypes: true })
+    .filter(e => e.isFile() && !e.name.startsWith('.'))
   if (!frames.length) issues.push('dossier: screenshots/ holds no image')
   limit('screenshots', frames.length, caps.screenshots.max)
   for (const { name } of frames) {
@@ -71,7 +75,8 @@ function audit() {
     const fd = openSync(file, 'r')
     try { readSync(fd, header, 0, 8, 0) } finally { closeSync(fd) }
     const hex = header.toString('hex')
-    if (hex !== '89504e470d0a1a0a' && !hex.startsWith('ffd8ff')) issues.push('dossier: expected PNG or JPEG in ' + name)
+    if (hex !== '89504e470d0a1a0a' && !hex.startsWith('ffd8ff'))
+      issues.push('dossier: expected PNG or JPEG in ' + name)
   }
   return issues
 }
