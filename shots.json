@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?scene=1" },
+  { "name": "2-sundial.jpg", "query": "?scene=2" },
+  { "name": "3-zenith.jpg", "query": "?scene=3" },
+  { "name": "4-debrief.jpg", "query": "?scene=4" }
+]
